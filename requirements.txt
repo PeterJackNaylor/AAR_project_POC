@@ -1,0 +1,7 @@
+numpy
+torch
+torchvision
+optuna
+xarray
+netcdf4
+scikit-learn
