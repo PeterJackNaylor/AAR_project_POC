@@ -9,16 +9,25 @@ def parser_f():
         "--name", default="name", type=str, help="name to use"
     )
     parser.add_argument(
+        "--transform", default="pca", type=str, help="transform"
+    )
+
+    parser.add_argument(
         "--trial", default=50, type=int, help="number of trials"
     )
     args = parser.parse_args()
-    print("WITH GIULIA DEFINE DATALOAD FOR VAL TEST")
-    args.data_validation = args.data
+    
     return args
 
 param = {
-    "BS": 2,
-    "N_EPOCHS": 2,
-    "SAVE_EVERY": 1,
-    "TRIALS": 5,
+    "BS": 8,
+    "N_EPOCHS": 40,
+    "SAVE_EVERY": 5,
+    "TRIALS": 40,
 }
+# param = {
+#     "BS": 8,
+#     "N_EPOCHS": 1,
+#     "SAVE_EVERY": 1,
+#     "TRIALS": 5,
+# }

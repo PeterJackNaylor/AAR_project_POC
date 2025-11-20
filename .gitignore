@@ -241,3 +241,5 @@ pyrightconfig.json
 .nextflow/
 work/
 data/
+outputs*
+work*

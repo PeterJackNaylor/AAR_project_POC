@@ -3,5 +3,9 @@ torch
 torchvision
 optuna
 xarray
+xgboost
 netcdf4
 scikit-learn
+pandas
+plotly
+kaleido

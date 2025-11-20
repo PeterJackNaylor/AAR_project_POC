@@ -23,7 +23,7 @@ def parser_f():
     return args
 
 
-def train(X_train, y_train, X_val, y_val, X_test, y_test, key, n_target = 100000):
+def train(X_train, y_train, X_val, y_val, X_test, y_test, key, n_target = 1000000, n_iter=100): #n_target = 1000000, n_iter=100. n_target = 1000, n_iter=10
 
     # Downsample the majority class in the training set
     idx0 = np.where(y_train == 0)[0]
@@ -54,12 +54,12 @@ def train(X_train, y_train, X_val, y_val, X_test, y_test, key, n_target = 100000
     params = load_params(key, weight_scaler=(y_train.shape[0] - y_train.sum()) / y_train.sum())
     X = np.concatenate([X_train_scaled, X_val_scaled])
     y = np.concatenate([y_train, y_val])
-    n_train = X_train_scaled.shape[0]
-    n_val = X_val_scaled.shape[0]
+    n_train = X_train.shape[0]
+    n_val = X_val.shape[0]
     iterat = np.array(range(n_train + n_val))
     cv_iter = iter([(iterat[:n_train], iterat[n_train:])])
     
-    grid = RandomizedSearchCV(params['model'], params["params"], n_iter=100, cv=cv_iter, scoring='f1', verbose=2, n_jobs=-1)
+    grid = RandomizedSearchCV(params['model'], params["params"], n_iter=n_iter, cv=cv_iter, scoring='f1', verbose=2, n_jobs=-1)
     grid.fit(X, y)
     
     # best_model = grid.best_estimator_
