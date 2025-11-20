@@ -32,7 +32,7 @@ def sample_hp(hp, trial):
 def objective_optuna(trial, param, data_fn, device):
     param = sample_hp(param, trial)
     pth_name = f"multiple/optuna_{trial.number}.pth"
-    score, model = training(data_fn, param, pth_name, npz_name, device)
+    score, model = training(data_fn, param, pth_name, device)
     free_gpu(model)
     return score
 

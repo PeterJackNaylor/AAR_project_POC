@@ -7,7 +7,7 @@ from unet_model import load_model
 from sklearn.metrics import f1_score, accuracy_score, precision_score, recall_score, confusion_matrix
 from tqdm import trange
 
-def training(data_fn, param, pth_name, npz_name, device):
+def training(data_fn, param, pth_name, device):
     dataloader_train, dataloader_validation = data_fn()
     y_neg = dataloader_train.dataset.y_tensor[:,0].sum()
     y_pos = dataloader_train.dataset.y_tensor[:,1].sum()
