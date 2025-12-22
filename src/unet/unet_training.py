@@ -40,7 +40,7 @@ def training(data_fn, param, pth_name, device):
             running_loss += loss.item()
         running_loss /= num_batches
         # Print average loss for the epoch
-        if i % param["SAVE_EVERY"] == 0:
+        if (epoch+1) % param["SAVE_EVERY"] == 0:
             score = evaluate(resnet, dataloader_validation, device)
             scores.append(score)
             if score > best_score:

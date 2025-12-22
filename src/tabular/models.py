@@ -7,7 +7,7 @@ from xgboost import XGBClassifier
 def load_params(key, weight_scaler):
     if key == "RF":
         params = {
-            'model': RandomForestClassifier(random_state=42, n_jobs=-1, class_weight='balanced'),
+            'model': RandomForestClassifier(random_state=42, n_jobs=20, class_weight='balanced'),
             'params': {
                 'max_depth': [10, 20, 30, None],
                 'min_samples_split': [2, 5, 10],
@@ -38,7 +38,7 @@ def load_params(key, weight_scaler):
         }
     elif key == "XGB":
         params = {
-            'model': XGBClassifier(random_state=42, use_label_encoder=False, eval_metric='logloss', n_jobs=-1, 
+            'model': XGBClassifier(random_state=42, use_label_encoder=False, eval_metric='logloss', n_jobs=20, 
                                 scale_pos_weight = weight_scaler ), # weighting 
             'params': {
                 'n_estimators': [100, 300, 500],

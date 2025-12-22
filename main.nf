@@ -8,18 +8,18 @@ pyDT = file("src/tabular/base.py")
 pyXGB = file("src/tabular/base.py")
 pyUNET = file("src/unet/optuna_unet.py")
 
-// model_type = [tuple("RF", pyRF), tuple("DT", pyDT), tuple("XGB", pyXGB), tuple("UNET", pyUNET)]
 model_img = [tuple("UNET", pyUNET)]
 model_tab = [tuple("RF", pyRF), tuple("DT", pyDT), tuple("XGB", pyXGB)]
-model_tab = [tuple("DT", pyDT)]
-transforms = ["pca", "raw"] // "pca_cat",
+// model_tab = [tuple("DT", pyDT)]
+transforms = ["pca", "raw", "pca_cat"]
+transforms = ["pca", "raw"]
 
 py_img_to_table = file("src/tabular/from_img_to_tab.py")
 keys = "s3" // if we do different windows
 
 process from_img_to_table {
     queue 'cpu_std'
-    clusterOptions "-l select=1:ncpus=49:mem=192gb -l walltime=24:00:00"
+    clusterOptions "-l select=1:ncpus=192:mem=700gb -l walltime=24:00:00"
     input:
         path pyfile
         path dataset_path
@@ -74,6 +74,7 @@ process img_model {
         name = model[0]
         pyfile = model[1]
         """
+        
         python $pyfile --data $dataset_path --name $name --transform $transform
         """
 }
